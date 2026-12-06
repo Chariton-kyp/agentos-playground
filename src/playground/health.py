@@ -4,15 +4,11 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 
 
-def current_sha() -> str:
-    return os.environ.get("GIT_SHA", "unknown")
-
-
 class HealthHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?", 1)[0] == "/health":
             body = json.dumps(
-                {"status": "ok", "sha": current_sha()}
+                {"status": "ok", "sha": os.environ.get("GIT_SHA", "unknown")}
             ).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
