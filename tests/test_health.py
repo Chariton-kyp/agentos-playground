@@ -39,3 +39,17 @@ def test_other_path_404(base):
     with pytest.raises(urllib.error.HTTPError) as e:
         urllib.request.urlopen(base + "/nope")
     assert e.value.code == 404
+
+
+def test_current_sha_set(monkeypatch):
+    from playground.health import current_sha
+
+    monkeypatch.setenv("GIT_SHA", "abc123")
+    assert current_sha() == "abc123"
+
+
+def test_current_sha_unset(monkeypatch):
+    from playground.health import current_sha
+
+    monkeypatch.delenv("GIT_SHA", raising=False)
+    assert current_sha() == "unknown"
